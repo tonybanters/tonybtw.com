@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title$</title>
+$if(description)$<meta name="description" content="$description$">$endif$
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/iosevka-Regular.woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<header class="site-header"><div class="site-masthead">
+<nav class="navbar">
+  <a class="navbar-brand" href="/">Tony, btw.</a>
+  <input type="checkbox" id="nav-toggle" class="nav-toggle-cb" hidden>
+  <label for="nav-toggle" class="nav-toggle" aria-label="Toggle menu">&#9776;</label>
+  <ul class="nav-menu">
+    <li><a href="/tutorial/">tutorials</a></li>
+    <li><a href="/community/">community</a></li>
+    <li><a href="/support/">support</a></li>
+    <li><a class="discord" href="https://discord.gg/nXZwDb8HB5">discord</a></li>
+  </ul>
+</nav>
+</div></header>
+
+<main class="container">
+<div class="row">
+<div class="column">
+<article class="site-post">
+$if(showtitle)$<h1 class="site-post-title">$title$</h1>$endif$
+$if(metaline)$<p class="site-post-meta">$metaline$</p>$endif$
+$if(ytid)$<div class="video"><iframe src="https://www.youtube.com/embed/$ytid$" allowfullscreen></iframe></div>$endif$
+$if(image)$<div class="post-hero"><img src="$image$" alt="$title$"></div>$endif$
+<div id="content">
+$body$
+</div>
+</article>
+</div>
+$if(toc)$
+<aside class="content-panel">
+<span class="toc-label">Table of Contents</span>
+<div id="tableOfContentContainer">
+$table-of-contents$
+</div>
+</aside>
+$endif$
+</div>
+</main>
+
+<footer class="modeline"><div class="ml-row">
+<span class="ml-a ml-mode">NORMAL</span>
+<span class="ml-sep ml-fwd sep-a-b"></span>
+<span class="ml-b">&#xe0a0; main</span>
+<span class="ml-sep ml-fwd sep-b-c"></span>
+<span class="ml-c">$if(buffer)$$buffer$$else$index$endif$</span>
+<span class="ml-sep ml-fwd sep-c-bar"></span>
+<span class="ml-fill"></span>
+<span class="ml-sep ml-bwd sep-bar-c"></span>
+<span class="ml-c">utf-8</span>
+<span class="ml-sep ml-bwd sep-c-b"></span>
+<span class="ml-b">$if(section)$$section$$else$home$endif$</span>
+<span class="ml-sep ml-bwd sep-b-a"></span>
+<span class="ml-a">Top</span>
+</div></footer>
+</body>
+</html>

@@ -1,112 +1,55 @@
 #+TITLE: tonybtw.com
 
 * About
-This is the source for [[https://tonybtw.com][tonybtw.com]], a Hugo-based static site.  
-The repository includes a =flake.nix= so you can get a reproducible Hugo environment with Nix.
-* Contributing
-There is a =/community/= section where people can share Linux tutorials, tips, or rices.
+Source for [[https://tonybtw.com][tonybtw.com]], a static site built from Markdown with a
+=Makefile= and [[https://pandoc.org][pandoc]]. No Hugo, no framework, no npm. The look matches
+[[https://forums.tonybtw.com][forums.tonybtw.com]]: Tokyo Night colours, Iosevka, and the vim-style modeline
+along the bottom.
 
-1. Copy =example.md= from =content/community/= and rename it to your own article, e.g. =my-guide.md=.
-2. Edit the front matter and body to fit your content. Keep the same structure for consistency.
-   - Minimal front matter example:
-     #+BEGIN_SRC yaml
-     ---
-     title: "My Cool Setup"
-     author: "Your Name"
-     date: 2025-09-15
-     description: "A short blurb about your contribution."
-     image: "/img/community/your-name/screenshot.png"
-     ---
-     #+END_SRC
-3. Place any screenshots in your own folder under =static/img/community/<your-name>=.
-   - Example: =static/img/community/alice/my-screenshot.png=
-   - In your Markdown, reference them as =/img/community/alice/my-screenshot.png=.
-4. Submit a pull request with your Markdown file and images.
-
-This way, everyone’s contributions stay organized and easy to render.
+* Layout
+- =content/= — Markdown sources (the source of truth).
+  =tutorial/<slug>/index.md= and =community/<slug>/index.md=.
+- =template.html= — the one pandoc HTML template (nav + article + modeline).
+- =gen.sh= — builds the derived pages (home, section lists, tag pages, support)
+  from front matter, through the same template.
+- =assets/= — =css/site.css=, =fonts/= (subset Iosevka woff2), =img/=, =.well-known/=.
+- =Makefile= — =content/**/*.md= -> =public/**/*.html= via pandoc, then =gen.sh=,
+  then copies =assets/=.
+- =public/= — build output (git-ignored).
 
 * Requirements
-- [[https://nixos.org/download.html][Nix]] installed  
-- Flakes enabled (=nix-command flakes=)
+- [[https://nixos.org/download.html][Nix]] with flakes enabled. The dev shell provides pandoc, make, python3.
 
 * Usage
-Clone the repo and enter the development shell:
-
-#+BEGIN_SRC sh
-git clone https://github.com/tonybanters/tonybtw.com
-cd tonybtw.com
+#+begin_src sh
 nix develop
-#+END_SRC
+make            # builds ./public
+make serve      # builds, then serves ./public at http://localhost:1313
+#+end_src
 
-Inside the shell, run Hugo:
+Reproducible build without a dev shell:
+#+begin_src sh
+nix build       # result -> ./result
+#+end_src
 
-#+BEGIN_SRC sh
-hugo serve
-#+END_SRC
+* Writing a tutorial
+Create =content/tutorial/<slug>/index.md= with YAML front matter, then the body:
+#+begin_src yaml
+---
+title: "My Tutorial"
+date: 2026-01-01
+description: "One-line blurb used on cards and meta tags."
+image: "/img/my-tutorial.png"
+video: "https://www.youtube.com/watch?v=XXXXXXXXXXX"   # optional video hero
+---
+#+end_src
+The heading structure (=##=, =###=) becomes the sidebar table of contents. Put
+the card thumbnail (16:9) in =assets/img/=.
 
-This starts the development server at http://localhost:1313.
-
-* Alternate dev shell
-If you prefer =nix= to start the server automatically:
-
-#+BEGIN_SRC sh
-nix develop .#serve
-#+END_SRC
-
-This launches =hugo serve= right away.
-
-* Building for production
-To generate the static site in =public/=:
-
-#+BEGIN_SRC sh
-nix develop --command hugo
-#+END_SRC
-
-* Installing Nix and enabling flakes
-** NixOS
-1. On NixOS, Nix is already installed.  
-2. Enable flakes system-wide by adding to =/etc/nixos/configuration.nix= (or wherever your configuarion.nix is defined):  
-   #+BEGIN_EXAMPLE
-   experimental-features = nix-command flakes
-   #+END_EXAMPLE
-3. Rebuild your system if you use flakes for your config, or just restart shells for it to take effect.
-
-** Arch Linux
-1. Install Nix from the official repos:
-   #+BEGIN_SRC sh
-   sudo pacman -S nix
-   #+END_SRC
-2. Enable the Nix daemon:
-   #+BEGIN_SRC sh
-   sudo systemctl enable --now nix-daemon.service
-   #+END_SRC
-3. Add flake support to =~/.config/nix/nix.conf=:
-   #+BEGIN_EXAMPLE
-   experimental-features = nix-command flakes
-   #+END_EXAMPLE
-
-** Gentoo
-1. Enable the overlay and emerge Nix:
-   #+BEGIN_SRC sh
-   sudo emerge --ask app-misc/nix
-   #+END_SRC
-2. Enable the Nix daemon:
-   #+BEGIN_SRC sh
-   sudo rc-update add nix-daemon default
-   sudo rc-service nix-daemon start
-   #+END_SRC
-3. Add flake support to =~/.config/nix/nix.conf=:
-   #+BEGIN_EXAMPLE
-   experimental-features = nix-command flakes
-   #+END_EXAMPLE
-
-** macOS
-1. Install Nix using the official script (don’t use Homebrew):
-   #+BEGIN_SRC sh
-   curl -L https://nixos.org/nix/install | sh
-   #+END_SRC
-2. Enable flakes by editing =~/.config/nix/nix.conf= and adding:
-   #+BEGIN_EXAMPLE
-   experimental-features = nix-command flakes
-   #+END_EXAMPLE
-
+* Contributing (community)
+1. Copy an existing post to =content/community/<your-slug>/index.md=.
+2. Front matter: =title=, =date=, =author=, and =tags: ["a", "b"]=
+   (tags become =/tags/= pages).
+3. Put screenshots under =assets/img/community/<your-name>/= and reference them
+   in the body as =![alt](/img/community/you/shot.png)=.
+4. Submit a pull request with your =index.md= and images.

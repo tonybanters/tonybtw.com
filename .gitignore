@@ -1,24 +1,15 @@
-# Ignore Hugo's generated public folder
+# Build output
 /public/
+# nix build symlink
+/result
 
-# Ignore backup or temp files
+# Backup / temp
 *~
 *.swp
 *.swo
 .DS_Store
 Thumbs.db
-
-# Ignore Hugo cache
-/resources/_gen/
-hugo_stats.json
-
-# Ignore logs or local env files
-.env
 *.log
 
-# Ignore OS crap
-ehthumbs.db
-Icon?
-.Trashes
-.Spotlight-V100
-
+# direnv local cache
+/.direnv/

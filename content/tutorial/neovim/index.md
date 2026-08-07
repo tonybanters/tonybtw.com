@@ -1,12 +1,12 @@
-+++
-title = "Neovim on Linux — Complete IDE Tutorial"
-author = ["Tony", "btw"]
-description = "A quick and painless guide on installing and configuring Neovim, and how to use it as your full daily driver IDE, btw."
-date = 2025-05-10
-draft = false
-image = "/img/neovim.png"
-showTableOfContents = true
-+++
+---
+title: "Neovim on Linux — Complete IDE Tutorial"
+author: ["Tony", "btw"]
+description: "A quick and painless guide on installing and configuring Neovim, and how to use it as your full daily driver IDE, btw."
+date: 2025-05-10
+draft: false
+image: "/img/neovim.png"
+showTableOfContents: true
+---
 
 ## Intro {#intro}
 
